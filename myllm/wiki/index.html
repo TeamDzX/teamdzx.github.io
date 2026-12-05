@@ -1018,11 +1018,23 @@ Then tell the user: select the text → Share → MyLLM → Save to Documents.</
 </section>
 
 <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:18px 0 10px;">
-  <a class="cta cta-primary" href="https://github.com/TeamDzX/myllm-connect/releases/latest/download/MyLLM.Connect_0.1.0_x64-setup.exe"><i class="fa-brands fa-windows"></i> Download for Windows</a>
-  <a class="cta cta-primary" href="https://github.com/TeamDzX/myllm-connect/releases/latest/download/MyLLM.Connect_0.1.0_universal.dmg"><i class="fa-brands fa-apple"></i> Download for macOS</a>
+  <a class="cta cta-primary" href="https://github.com/TeamDzX/myllm-connect/releases/latest/download/MyLLM-Connect-windows-setup.exe"><i class="fa-brands fa-windows"></i> Download for Windows</a>
+  <a class="cta cta-primary" href="https://github.com/TeamDzX/myllm-connect/releases/latest/download/MyLLM-Connect-mac.dmg"><i class="fa-brands fa-apple"></i> Download for macOS</a>
   <a class="cta cta-secondary" href="https://github.com/TeamDzX/myllm-connect" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source</a>
 </div>
-<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:0;">Windows: .exe installer · macOS: signed &amp; notarized universal .dmg (Apple Silicon + Intel). Free &amp; open source (Apache-2.0), locked to your paired MyLLM app.</p>
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:0;">Version 0.2.0 · Windows: .exe installer · macOS: signed &amp; notarized universal .dmg (Apple Silicon + Intel). Free &amp; open source (Apache-2.0), locked to your paired MyLLM app.</p>
+
+<div class="callout ok">
+  <p><strong>New in v0.2.0: stay connected.</strong> Your phone can keep reaching your computer's models without you babysitting the app.</p>
+  <ul style="margin: 0 0 10px 20px; padding: 0;">
+    <li><strong>Open at login:</strong> starts quietly in the menu bar or tray when you sign in.</li>
+    <li><strong>Keep awake while sharing:</strong> stops your computer idling to sleep while your phone is connected.</li>
+    <li><strong>Stop sharing:</strong> one click takes your models off the network. If you leave sharing on, it resumes next launch.</li>
+    <li><strong>Safer quit and uninstall:</strong> quitting or uninstalling now removes the secure link it set up, so nothing is left pointing at your computer.</li>
+    <li><strong>Windows fixes:</strong> open-at-login is now just for your account, never every account on the PC, and the uninstaller cleans up after itself.</li>
+  </ul>
+  <p>Windows: the installer isn't code-signed yet, so SmartScreen may warn. Choose <em>More info → Run anyway</em>. Full notes on <a href="https://github.com/TeamDzX/myllm-connect/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
+</div>
 
 <div class="callout ok">
   <p><strong>Pairing takes one scan:</strong> install → open → <em>Share with my phone</em> → scan the QR in <strong>MyLLM → Settings → Connection → Pair a Backend</strong>. Your prompts go straight from your phone to your own machine — they never touch anyone's cloud. Without your phone's access key, the endpoint answers every request with a locked door.</p>
