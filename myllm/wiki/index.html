@@ -1022,19 +1022,53 @@ Then tell the user: select the text → Share → MyLLM → Save to Documents.</
   <a class="cta cta-primary" href="https://github.com/TeamDzX/myllm-connect/releases/latest/download/MyLLM-Connect-mac.dmg"><i class="fa-brands fa-apple"></i> Download for macOS</a>
   <a class="cta cta-secondary" href="https://github.com/TeamDzX/myllm-connect" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source</a>
 </div>
-<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:0;">Version 0.2.0 · Windows: .exe installer · macOS: signed &amp; notarized universal .dmg (Apple Silicon + Intel). Free &amp; open source (Apache-2.0), locked to your paired MyLLM app.</p>
+<p style="text-align:center; color:var(--muted); font-size:13px; margin-top:0;">Version <span class="mc-ver">0.3.0</span> · Windows: .exe installer · macOS: signed &amp; notarized universal .dmg (Apple Silicon + Intel). Free &amp; open source (Apache-2.0), locked to your paired MyLLM app.</p>
 
+<style>#mc-notes ul { margin: 0 0 10px 20px; padding: 0; } #mc-notes p { margin: 0 0 8px; }</style>
 <div class="callout ok">
-  <p><strong>New in v0.2.0: stay connected.</strong> Your phone can keep reaching your computer's models without you babysitting the app.</p>
-  <ul style="margin: 0 0 10px 20px; padding: 0;">
-    <li><strong>Open at login:</strong> starts quietly in the menu bar or tray when you sign in.</li>
-    <li><strong>Keep awake while sharing:</strong> stops your computer idling to sleep while your phone is connected.</li>
-    <li><strong>Stop sharing:</strong> one click takes your models off the network. If you leave sharing on, it resumes next launch.</li>
-    <li><strong>Safer quit and uninstall:</strong> quitting or uninstalling now removes the secure link it set up, so nothing is left pointing at your computer.</li>
-    <li><strong>Windows fixes:</strong> open-at-login is now just for your account, never every account on the PC, and the uninstaller cleans up after itself.</li>
-  </ul>
+  <p><strong>New in v<span class="mc-ver">0.3.0</span></strong></p>
+  <div id="mc-notes"><p><strong>See what's going on at a glance, and fix more by itself.</strong></p><ul><li><strong>Status in the menu bar / tray:</strong> the icon turns green while sharing, amber while the link is reconnecting, and red when something needs you.</li><li><strong>Real connection check:</strong> every minute the app checks that your phone's secure address actually reaches this computer, not just that the pieces are running.</li><li><strong>Choose the model you share:</strong> pick any of your Ollama models from the list; the QR code uses your choice.</li><li><strong>Loaded and last used:</strong> see whether your model is ready to answer now, and when your phone last connected.</li><li><strong>Ollama restarts itself:</strong> if Ollama stops while you're sharing, MyLLM Connect starts it again.</li><li><strong>Copy pairing link:</strong> can't scan the QR? Copy the link and paste it into MyLLM → Pair a Backend. Keep it private: it contains your access key.</li><li><strong>Update notices:</strong> the app tells you when a newer version is out and links the download. It never installs anything by itself.</li><li><strong>Fixes:</strong> oversized requests are refused instead of filling memory; a custom Ollama address (<code>OLLAMA_HOST</code>) is now respected.</li></ul></div>
   <p>Windows: the installer isn't code-signed yet, so SmartScreen may warn. Choose <em>More info → Run anyway</em>. Full notes on <a href="https://github.com/TeamDzX/myllm-connect/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
 </div>
+<script>
+/* MyLLM Connect: version and "what's new" come live from the latest GitHub
+   release, so a new release updates this page with no edits. The text below
+   is the fallback when GitHub can't be reached. */
+(function () {
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function inline(s) {
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[^*\w])\*([^*]+)\*/g, "$1<em>$2</em>");
+  }
+  function render(md) {
+    var out = [], inList = false, lines = md.replace(/\r/g, "").split("\n");
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (/^#{1,6}\s/.test(line)) { if (/download/i.test(line)) break; continue; }
+      var item = line.match(/^[-*]\s+(.*)$/);
+      if (item) { if (!inList) { out.push("<ul>"); inList = true; } out.push("<li>" + inline(item[1]) + "</li>"); continue; }
+      if (inList) { out.push("</ul>"); inList = false; }
+      if (line) out.push("<p>" + inline(line) + "</p>");
+    }
+    if (inList) out.push("</ul>");
+    return out.join("");
+  }
+  fetch("https://api.github.com/repos/TeamDzX/myllm-connect/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (rel) {
+      var v = (rel.tag_name || "").replace(/^v/, "");
+      if (!v) return;
+      document.querySelectorAll(".mc-ver").forEach(function (e) { e.textContent = v; });
+      var html = render(rel.body || "");
+      var box = document.getElementById("mc-notes");
+      if (html && box) box.innerHTML = html;
+    })
+    .catch(function () {});
+})();
+</script>
 
 <div class="callout ok">
   <p><strong>Pairing takes one scan:</strong> install → open → <em>Share with my phone</em> → scan the QR in <strong>MyLLM → Settings → Connection → Pair a Backend</strong>. Your prompts go straight from your phone to your own machine — they never touch anyone's cloud. Without your phone's access key, the endpoint answers every request with a locked door.</p>
