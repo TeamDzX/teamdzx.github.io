@@ -17,6 +17,7 @@ Key facts:
 - [MyLLM facts](https://teamdzx.github.io/myllm/): what it is, what runs on the phone, privacy, pricing, FAQ
 - [MyLLM user guide](https://teamdzx.github.io/myllm/guide/): how to use every feature and where it is in the app
 - [Tools, skills & apps](https://teamdzx.github.io/myllm/wiki/): one-tap tool catalogue, starter skills, MyLLM Connect, image/video generation, recommended MCP servers
+- [MyLLM community](https://github.com/TeamDzX/myllm-community/discussions): user discussions with tips, questions, ideas and show-and-tell
 - [App Store](https://apps.apple.com/app/myllm-local-ai-agent/id6760704297): iPhone and iPad (iOS 17 or later)
 - [Google Play](https://play.google.com/store/apps/details?id=com.opticell.myllm): Android
 - [Official site](https://www.opticell-limited.com/myllm): downloads, privacy policy and terms
